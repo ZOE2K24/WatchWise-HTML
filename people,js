@@ -1,0 +1,42 @@
+// people.js
+import { TMDB } from "./tmdb.js";
+const $=(s,e=document)=>e.querySelector(s);
+
+function personCard(p){
+  const el=document.createElement("article");
+  el.className="cast-card";
+  el.innerHTML=`
+    <img loading="lazy" alt="${p.name}" src="${TMDB.img(p.profile_path,'w300')}">
+    <div class="nm">${p.name}</div>
+    <div class="ch">${(p.known_for_department||'').replace('_',' ')}</div>
+  `;
+  el.addEventListener("click",()=>location.href=`./person.html?id=${p.id}`);
+  return el;
+}
+
+export function bootPeople(){
+  const grid=$("#peopleGrid");
+  const title=$("#pTitle");
+  const q=$("#q");
+
+  async function showPopular(){
+    title.textContent="Popular";
+    grid.innerHTML="";
+    const res=await TMDB.popularPeople();
+    (res.results||[]).forEach(p=>grid.appendChild(personCard(p)));
+  }
+  async function doSearch(text){
+    title.textContent=`Results for “${text}”`;
+    grid.innerHTML="";
+    const res=await TMDB.searchPeople(text);
+    (res.results||[]).forEach(p=>grid.appendChild(personCard(p)));
+  }
+
+  $("#pSearch").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const text=q.value.trim();
+    text ? doSearch(text) : showPopular();
+  });
+
+  showPopular();
+}

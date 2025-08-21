@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>People • WatchWise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html"><span class="logo">🎬</span><span class="wordmark">WatchWise</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./films.html">Films</a>
+      <a class="nav-btn" href="./series.html">Series</a>
+      <a class="nav-btn" href="./people.html" aria-current="page">People</a>
+      <a class="nav-btn" href="./lists.html">Lists</a>
+      <a class="nav-btn" href="./auth.html#login" id="navLogin">Log in</a>
+      <a class="pill outline" href="./auth.html#signup" id="navSignup">Sign up</a>
+      <div id="userMenu" class="user-menu" hidden></div>
+    </nav>
+  </header>
+
+  <section class="section">
+    <form id="pSearch" class="search" style="max-width:720px;margin-left:0">
+      <input id="q" type="search" placeholder="Search actors, actresses & crew…" />
+      <button class="pill" type="submit">Search</button>
+    </form>
+
+    <div class="row">
+      <div class="row-head"><h3 id="pTitle">Popular</h3></div>
+      <div id="peopleGrid" class="cards grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>Data by TMDB.</p></footer>
+
+  <script type="module" src="./tmdb.js"></script>
+  <script type="module">
+    import './auth-client.js';
+    import { bootPeople } from './people.js';
+    bootPeople();
+  </script>
+</body>
+</html>

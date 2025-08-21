@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Details • WatchWise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html"><span class="logo">🎬</span><span class="wordmark">WatchWise</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./index.html">Home</a>
+      <a class="nav-btn" href="./lists.html">Lists</a>
+      <a class="nav-btn" href="./auth.html#login" id="navLogin">Log in</a>
+      <a class="pill outline" href="./auth.html#signup" id="navSignup">Sign up</a>
+      <div id="userMenu" class="user-menu" hidden></div>
+      <button id="gotoWatchlist" class="pill">My Watchlist</button>
+    </nav>
+  </header>
+
+  <section class="detail-hero" id="hero">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="shade"></div>
+
+    <div class="detail-wrap">
+      <img id="poster" class="poster-lg" alt="Poster" />
+      <div class="detail-main">
+        <h1 id="title">Loading…</h1>
+        <div class="kv" id="kv"></div>
+        <div class="actions">
+          <button id="btnWatchlist" class="btn">Add to Watchlist</button>
+          <button id="btnWatched" class="btn">Mark as Watched</button>
+
+          <!-- 5-star rating (hidden until watched) -->
+          <div id="rateBlock" class="stars" hidden aria-label="Your rating out of 5" style="display:flex;gap:.35rem;margin-left:.5rem">
+            <button data-v="1" aria-label="1 star">★</button>
+            <button data-v="2" aria-label="2 stars">★</button>
+            <button data-v="3" aria-label="3 stars">★</button>
+            <button data-v="4" aria-label="4 stars">★</button>
+            <button data-v="5" aria-label="5 stars">★</button>
+            <span id="rateText" class="muted" style="margin-left:.5rem"></span>
+          </div>
+        </div>
+
+        <p id="overview" class="muted" style="margin-top:.9rem;max-width:70ch"></p>
+        <div id="genres" style="margin-top:.6rem;display:flex;gap:.4rem;flex-wrap:wrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="subhead"><h2>Top Cast</h2></div>
+    <div id="cast" class="cast-strip"></div>
+  </section>
+
+  <section class="section trailer-wide">
+    <div class="subhead"><h2>Trailer</h2></div>
+    <div id="videoWrap" class="video"></div>
+  </section>
+
+  <section class="section">
+    <div class="subhead"><h2>Similar</h2></div>
+    <div id="similar" class="cards scroller-wrap" data-scrollable></div>
+  </section>
+
+  <footer class="footer"><p>Data by TMDB (not endorsed or certified).</p></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./tmdb.js"></script>
+  <script type="module" src="./details.js"></script>
+  <script type="module" src="./auth-client.js"></script>
+</body>
+</html>

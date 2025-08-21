@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account • WatchWise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html"><span class="logo">🎬</span><span class="wordmark">WatchWise</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./films.html">Films</a>
+      <a class="nav-btn" href="./series.html">Series</a>
+      <a class="nav-btn" href="./people.html">People</a>
+      <a class="nav-btn" href="./lists.html">Lists</a>
+      <a class="nav-btn" href="./auth.html#login" id="navLogin">Log in</a>
+      <a class="pill outline" href="./auth.html#signup" id="navSignup">Sign up</a>
+      <div id="userMenu" class="user-menu" hidden></div>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="subhead"><h2>Account</h2></div>
+
+    <!-- reuse person layout -->
+    <div class="person-wrap">
+      <img id="accPhoto" class="avatar-lg" alt="Profile photo" />
+      <div class="person-main">
+        <h1 id="accName">Loading…</h1>
+        <div id="accMeta" class="person-meta"></div>
+
+        <div class="actions">
+          <button id="verifyBtn" class="btn" hidden>Resend verification</button>
+          <a class="btn" href="./lists.html">My Lists</a>
+          <a class="btn" href="./films.html?label=My%20Watched">My Watched</a>
+          <a class="btn" href="./films.html?label=Watchlist">Watchlist</a>
+          <button id="logoutBtn" class="btn">Logout</button>
+        </div>
+
+        <!-- Profile settings -->
+        <h3 class="subhead" style="margin-top:24px">Profile Settings</h3>
+        <form id="profileForm" class="list-controls" style="margin-bottom:16px">
+          <input id="displayName" class="select" placeholder="Display name" />
+          <input id="photoURL" class="select" placeholder="Photo URL (optional)" />
+          <button class="btn primary" type="submit">Save</button>
+        </form>
+
+        <button id="deleteAccount" class="btn" style="background:#291a1a;border-color:#7f1d1d">Delete Account</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>Data by TMDB.</p></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./tmdb.js"></script>
+  <script type="module" src="./auth-client.js"></script>
+  <script type="module" src="./account.js"></script>
+</body>
+</html>

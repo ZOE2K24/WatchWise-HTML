@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Films • WatchWise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html"><span class="logo">🎬</span><span class="wordmark">WatchWise</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./films.html" aria-current="page">Films</a>
+      <a class="nav-btn" href="./series.html">Series</a>
+      <a class="nav-btn" href="./people.html">People</a>
+      <a class="nav-btn" href="./lists.html">Lists</a>
+      <a class="nav-btn" href="./auth.html#login" id="navLogin">Log in</a>
+      <a class="pill outline" href="./auth.html#signup" id="navSignup">Sign up</a>
+      <div id="userMenu" class="user-menu" hidden></div>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="subhead"><h2 id="catTitle">Films</h2></div>
+
+    <!-- Page search (keeps ?q= in URL via catalog.js) -->
+    <form id="filter" class="search" style="max-width:820px;margin-left:0">
+      <input id="query" type="search" placeholder="Search films…" autocomplete="off" />
+      <button class="pill" type="submit">Search</button>
+    </form>
+
+    <div class="row">
+      <div class="row-head"><h3 id="sub">Popular</h3></div>
+      <div id="grid" class="cards grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>Data by TMDB.</p></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="./tmdb.js"></script>
+  <script type="module">
+    import './auth-client.js';           // shows user menu / hides login/signup
+    import { bootCatalog } from './catalog.js';
+    bootCatalog('movie');                 // Films page => movie mode
+  </script>
+  <!-- Optional: if you use a global navbar search component -->
+  <script type="module" src="./global-search.js"></script>
+</body>
+</html>

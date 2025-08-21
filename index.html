@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WatchWise — Your Movie & TV Companion</title>
+  <meta name="description" content="WatchWise helps you discover, track, and love what you watch." />
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="stylesheet" href="./styles.css?v=stackfix1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+</head>
+
+<body>
+  <!-- Top Navigation -->
+ <header class="nav">
+  <a class="brand" href="./index.html">
+    <span class="logo">🎬</span>
+    <span class="wordmark">WatchWise</span>
+  </a>
+
+  <nav class="nav-links">
+    <a class="nav-btn" href="./index.html">Films</a>
+    <a class="nav-btn" href="./index.html">Series</a>
+    <a class="nav-btn" href="./people.html">People</a>
+    <a class="nav-btn" href="./lists.html">Lists</a>
+    <a class="nav-btn" href="./auth.html#login">Log in</a>
+    <a class="pill outline" href="./auth.html#signup">Sign up</a>
+
+    <!-- Hidden by default; we’ll unhide when authed -->
+    <a id="navWatchlist" class="pill" hidden>My Watchlist</a>
+  </nav>
+</header>
+
+
+
+
+  <!-- Hero / Search -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Your personalized movie & TV companion</h1>
+      <p>Search anything, add to your watchlist, and get smarter suggestions instantly.</p>
+
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Search movies, series, or people…" aria-label="Search" />
+        <button class="pill" aria-label="Search">Search</button>
+      </form>
+
+      <div class="moods" id="moodChips">
+        <button class="chip" data-genre="28"   data-label="Adrenaline (Action)">Adrenaline (Action)</button>
+        <button class="chip" data-genre="35"   data-label="Feel-Good (Comedy)">Feel-Good (Comedy)</button>
+        <button class="chip" data-genre="18"   data-label="Deep & Human (Drama)">Deep & Human (Drama)</button>
+        <button class="chip" data-genre="878"  data-label="Mind-Bending (Sci-Fi)">Mind-Bending (Sci-Fi)</button>
+        <button class="chip" data-genre="10751" data-label="Family Night">Family Night</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Rows -->
+  <main class="container">
+    <section class="row">
+      <div class="row-head">
+        <h2>Trending Today</h2>
+        <div class="row-ctrl">
+          <button class="scroller prev" aria-label="Scroll trending left">‹</button>
+          <button class="scroller next" aria-label="Scroll trending right">›</button>
+        </div>
+      </div>
+      <div id="row-trending" class="cards scroller-wrap" data-scrollable></div>
+    </section>
+
+    <section class="row">
+      <div class="row-head">
+        <h2>Popular Right Now</h2>
+        <div class="row-ctrl">
+          <button class="scroller prev" aria-label="Scroll popular left">‹</button>
+          <button class="scroller next" aria-label="Scroll popular right">›</button>
+        </div>
+      </div>
+      <div id="row-popular" class="cards scroller-wrap" data-scrollable></div>
+    </section>
+
+    <section class="row">
+      <div class="row-head">
+        <h2>Because You Liked…</h2>
+        <small id="rec-hint" class="muted">(based on your watchlist)</small>
+        <div class="row-ctrl">
+          <button class="scroller prev" aria-label="Scroll recommendations left">‹</button>
+          <button class="scroller next" aria-label="Scroll recommendations right">›</button>
+        </div>
+      </div>
+      <div id="row-recs" class="cards scroller-wrap" data-scrollable></div>
+    </section>
+
+    <section class="row" id="watchlist-section">
+      <div class="row-head">
+        <h2>My Watchlist</h2>
+        <button id="clearWatchlist" class="link danger">Clear all</button>
+      </div>
+      <div id="row-watchlist" class="cards grid"></div>
+    </section>
+
+    <section class="row" id="search-results" hidden>
+      <div class="row-head">
+        <h2><span id="searchTitle">Results</span></h2>
+      </div>
+      <div id="searchGrid" class="cards grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by FiveBytes for film & TV fans. Data by TMDB (but not endorsed or certified by TMDB).</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./tmdb.js" type="module" defer></script>
+  <script src="./app.js" type="module" defer></script>
+  <script type="module" src="./auth-client.js"></script>
+  <script type="module" src="./global-search.js"></script>
+
+
+</body>
+</html>

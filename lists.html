@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lists • WatchWise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html"><span class="logo">🎬</span><span class="wordmark">WatchWise</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="./index.html">Home</a>
+      <a class="nav-btn" href="./auth.html#login" id="navLogin">Log in</a>
+      <a class="pill outline" href="./auth.html#signup" id="navSignup">Sign up</a>
+      <div id="userMenu" class="user-menu" hidden></div>
+
+      <button id="toWatchlist" class="pill">My Watchlist</button>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="subhead">
+      <h2>Your Lists</h2>
+      <div class="list-controls">
+        <input id="listName" class="select" placeholder="New list name (e.g., Family Night)" />
+        <button id="createList" class="btn primary">Create</button>
+        <button id="exportLists" class="btn">Export JSON</button>
+      </div>
+    </div>
+
+    <div id="listsContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Lists are stored locally on this device via localStorage.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./tmdb.js"></script>
+  <script type="module" src="./lists.js"></script>
+  <script type="module" src="./auth-client.js"></script>
+
+</body>
+</html>
